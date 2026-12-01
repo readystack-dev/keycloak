@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:d26a943af80397d2aa6986f505cef74c2a5475a3d01511ac2219ff0be9719190
-config_digest=sha256:64220669c2f942dbe13c299d9a10ead626d05a70a3b9289689faaf0c9e14df8b
-tag=readystack/keycloak:26.8.2-CE-ubuntu24.04-r5
+image_manifest_digest=sha256:201e06e2bf7c871167810e655827bcec5445b4c6c10b86c51ac8bd856a884e12
+config_digest=sha256:200a2aad167a6798fa7b9801b7b838237393a37e7ca53d923b33d4f60fedbbfd
+tag=readystack/keycloak:26.8.2-CE-ubuntu24.04-r6
 probe_port=9000
 probe_path=/health/ready
 probe_timeout=180

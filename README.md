@@ -6,13 +6,13 @@
 
 # Keycloak: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/keycloak:26.8.2-CE-ubuntu24.04-r5`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/keycloak:26.8.2-CE-ubuntu24.04-r6`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [26.8.2-CE-ubuntu24.04-r5](https://github.com/readystack-dev/keycloak/releases/tag/26.8.2-CE-ubuntu24.04-r5)
-- Image: [`docker.io/readystack/keycloak:26.8.2-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/keycloak/tags), manifest digest `sha256:d26a943af80397d2aa6986f505cef74c2a5475a3d01511ac2219ff0be9719190`
+- Release: [26.8.2-CE-ubuntu24.04-r6](https://github.com/readystack-dev/keycloak/releases/tag/26.8.2-CE-ubuntu24.04-r6)
+- Image: [`docker.io/readystack/keycloak:26.8.2-CE-ubuntu24.04-r6`](https://hub.docker.com/r/readystack/keycloak/tags), manifest digest `sha256:201e06e2bf7c871167810e655827bcec5445b4c6c10b86c51ac8bd856a884e12`
 - Product page: https://readystack.dev/products/keycloak
 - Source and build recipe: https://readystack.dev/products/keycloak/recipe
-- Build trail: https://readystack.dev/products/keycloak/trail/26.8.2-CE-ubuntu24.04-r5
+- Build trail: https://readystack.dev/products/keycloak/trail/26.8.2-CE-ubuntu24.04-r6
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=keycloak
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/keycloak/keycloa
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-11-22 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-11-30 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 13 packages with copyleft licences (GPL, LGPL, MPL), all of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`keycloak`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-11-22; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-11-30; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/keycloak.
@@ -45,12 +45,12 @@ Keycloak is distributed under its upstream licence (Apache-2.0); the kit contain
 
 ## Download
 
-From the [26.8.2-CE-ubuntu24.04-r5 release](https://github.com/readystack-dev/keycloak/releases/tag/26.8.2-CE-ubuntu24.04-r5): `ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r5.tar.gz` (2.4 GB), SHA-256 `77bf506689076f6ae201aebc13d2d62bd5edc276aeb16223d49862345ef1be1d`.
+From the [26.8.2-CE-ubuntu24.04-r6 release](https://github.com/readystack-dev/keycloak/releases/tag/26.8.2-CE-ubuntu24.04-r6): `ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r6.tar.gz` (2.4 GB), SHA-256 `fbc13891f5979449bf107424ca432cbfc568ba97408512e6a0b08a766a007059`.
 
 GitHub limits a release file to 2 GiB, so the kit is published in 2 parts. Download them all and join them:
 
 ```sh
-cat ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r5.tar.gz.part-* > ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r5.tar.gz
+cat ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r6.tar.gz.part-* > ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r6.tar.gz
 sha256sum --check --ignore-missing SHA256SUMS
 ```
 
@@ -60,18 +60,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r5.rebuild.json.sigstore ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r5.rebuild.json
+  --bundle ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r6.rebuild.json.sigstore ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r6.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r5.tar.gz
-cd 26.8.2-CE-ubuntu24.04-r5
+tar -xpzf ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r6.tar.gz
+cd 26.8.2-CE-ubuntu24.04-r6
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r5.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r6.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

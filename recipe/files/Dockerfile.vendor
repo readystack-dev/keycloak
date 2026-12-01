@@ -15,7 +15,7 @@ RUN cd /src && echo 'maven_dependency_overrides: pom.xml: com.google.guava:{guav
 ENV MAVEN_OPTS="-Xmx3g"
 ENV npm_config_store_dir="/pnpm-store"
 ENV npm_config_cache="/pnpm-cache"
-ENV MAVEN_ARGS="-Dproject.build.outputTimestamp=2026-11-22T07:49:48Z"
+ENV MAVEN_ARGS="-Dproject.build.outputTimestamp=2026-11-30T20:50:51Z"
 RUN cd /src && KC_BUILD_TIME="$(printf '%s\n' $MAVEN_ARGS | sed -n 's/^-Dproject\.build\.outputTimestamp=\([0-9]\{4\}-[0-9][0-9]-[0-9][0-9]\)T\([0-9][0-9]:[0-9][0-9]\):[0-9][0-9]Z$/\1 \2/p')" && test -n "$KC_BUILD_TIME" && echo "keycloak-version.properties build-time=$KC_BUILD_TIME" && npm_config_store_dir=/pnpm-store npm_config_cache=/pnpm-cache MAVEN_OPTS=-Xmx3g mvn "-Dtimestamp=$KC_BUILD_TIME" -B -pl quarkus/deployment,quarkus/dist -am -DskipTests -DskipProtoLock=true -Dmaven.build.cache.enabled=false -Dmaven.repo.local=/m2 clean install
 FROM maven:3.9.8-eclipse-temurin-21@sha256:de18e4e51396ad9266f76669779ed6d6b49fbb0f45ed6f39169d87378d548d7d AS builddebvendor
 ENV DEBIAN_FRONTEND=noninteractive
