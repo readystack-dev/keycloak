@@ -1,4 +1,4 @@
-# Provenance — Keycloak (`26.8.2-CE-ubuntu24.04-r6`)
+# Provenance — Keycloak (`26.8.2-CE-ubuntu24.04-r7`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,18 +13,18 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-java`; base image `scratch + a chiselled Ubuntu 24.04 runtime (vendored/chisel/slices.txt, packages.tsv)`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1796071851` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796201392` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/keycloak:26.8.2-CE-ubuntu24.04-r6` — index digest `sha256:c0f08a385b1f2db68981b9d236f0ff9213f1e36e80b33cda1656e0d19e6142ca` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:201e06e2bf7c871167810e655827bcec5445b4c6c10b86c51ac8bd856a884e12` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/keycloak:26.8.2-CE-ubuntu24.04-r7` — index digest `sha256:99c1ce6d5d45080d83a6e8f0cee647f0b7b7e8cbc1bbcaf33cc932d844c25caf` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:21f111b4b7a52b5ac8415c7be84002400db19dc9d04627b772c785e9a376d687` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/keycloak:26.8.2-CE-ubuntu24.04-r6`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/keycloak:26.8.2-CE-ubuntu24.04-r7`
 
 ## Pinned inputs, and why
 
@@ -32,5 +32,5 @@ Every item below is copied from a record in this archive; the record is named in
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r6.trail.json`, published beside this archive and signed with the release key (`ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r6.trail.json.sigstore`), and readable at https://readystack.dev/products/keycloak/trail/26.8.2-CE-ubuntu24.04-r6.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r7.trail.json`, published beside this archive and signed with the release key (`ReadyStack-keycloak-26.8.2-CE-ubuntu24.04-r7.trail.json.sigstore`), and readable at https://readystack.dev/products/keycloak/trail/26.8.2-CE-ubuntu24.04-r7.
 

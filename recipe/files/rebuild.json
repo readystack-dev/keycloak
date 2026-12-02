@@ -1,9 +1,9 @@
 {
   "bases": [
     {
-      "digest": "sha256:8db872730425856454738752cb4e44f6e7bbc8d61f888dbf2c3dbdaede71a505",
-      "layout": "bases/eclipse-temurin_21-jre-noble_e6477549486b.oci",
-      "ref": "eclipse-temurin:21-jre-noble@sha256:e6477549486b533e1953672f56f5599f9ba9a6274bab5c834cbb2f4a9d241807"
+      "digest": "sha256:4f118fe06b935715b14d033eeb156ceaf9cbd5707ef6d0d668aa9c9159f8a5ef",
+      "layout": "bases/eclipse-temurin_21-jre-noble_4a673699672c.oci",
+      "ref": "eclipse-temurin:21-jre-noble@sha256:4a673699672c04b06a19246c9e8e9ddfc2ef1bfc92a9a0848700703029a4f28b"
     },
     {
       "digest": "sha256:fea12ba16096adec0f699ce1c4da2154d320450e56c1f63671f95d2a3551c77b",
@@ -16,9 +16,9 @@
       "ref": "maven:3.9.8-eclipse-temurin-21@sha256:de18e4e51396ad9266f76669779ed6d6b49fbb0f45ed6f39169d87378d548d7d"
     },
     {
-      "digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
-      "layout": "bases/ubuntu_24.04_9c7f200c07e3.oci",
-      "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
+      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
     }
   ],
   "engine": {
@@ -31,16 +31,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796071851,
-    "tree_hash": "sha256:906808cdc1811c053dbea828213c6546f51c6308eff3abcf38941fe315083f0d"
+    "source_date_epoch": 1796201392,
+    "tree_hash": "sha256:85b29d5a9d944fde7a81b2f8523a47da0e0d2f50976c6e6e9a6b8dddc5caa94c"
   },
   "probe": {
     "skip": "this image needs pg (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:200a2aad167a6798fa7b9801b7b838237393a37e7ca53d923b33d4f60fedbbfd",
-    "image_manifest_digest": "sha256:201e06e2bf7c871167810e655827bcec5445b4c6c10b86c51ac8bd856a884e12",
-    "name": "docker.io/readystack/keycloak:26.8.2-CE-ubuntu24.04-r6"
+    "config_digest": "sha256:50afb36228d0029f33d2be8957b572ca3693352186561c85dc589ab0c3135caa",
+    "image_manifest_digest": "sha256:21f111b4b7a52b5ac8415c7be84002400db19dc9d04627b772c785e9a376d687",
+    "name": "docker.io/readystack/keycloak:26.8.2-CE-ubuntu24.04-r7"
   }
 }

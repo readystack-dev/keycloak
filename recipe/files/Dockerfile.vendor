@@ -15,7 +15,7 @@ RUN cd /src && echo 'maven_dependency_overrides: pom.xml: com.google.guava:{guav
 ENV MAVEN_OPTS="-Xmx3g"
 ENV npm_config_store_dir="/pnpm-store"
 ENV npm_config_cache="/pnpm-cache"
-ENV MAVEN_ARGS="-Dproject.build.outputTimestamp=2026-11-30T20:50:51Z"
+ENV MAVEN_ARGS="-Dproject.build.outputTimestamp=2026-12-02T08:49:52Z"
 RUN cd /src && KC_BUILD_TIME="$(printf '%s\n' $MAVEN_ARGS | sed -n 's/^-Dproject\.build\.outputTimestamp=\([0-9]\{4\}-[0-9][0-9]-[0-9][0-9]\)T\([0-9][0-9]:[0-9][0-9]\):[0-9][0-9]Z$/\1 \2/p')" && test -n "$KC_BUILD_TIME" && echo "keycloak-version.properties build-time=$KC_BUILD_TIME" && npm_config_store_dir=/pnpm-store npm_config_cache=/pnpm-cache MAVEN_OPTS=-Xmx3g mvn "-Dtimestamp=$KC_BUILD_TIME" -B -pl quarkus/deployment,quarkus/dist -am -DskipTests -DskipProtoLock=true -Dmaven.build.cache.enabled=false -Dmaven.repo.local=/m2 clean install
 FROM maven:3.9.8-eclipse-temurin-21@sha256:de18e4e51396ad9266f76669779ed6d6b49fbb0f45ed6f39169d87378d548d7d AS builddebvendor
 ENV DEBIAN_FRONTEND=noninteractive
@@ -24,7 +24,7 @@ RUN apt-get update && \
       git ca-certificates libicu-dev && \
     mkdir -p /build-debs && (cp /var/cache/apt/archives/*.deb /build-debs/ 2>/dev/null || true) && echo "vendored $(ls -1 /build-debs/*.deb 2>/dev/null | wc -l) build-debs"
 # chiselled runtime (runtime_base): the files the slices need, cut from Ubuntu's own .debs by Canonical's chisel
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS chiselcut
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS chiselcut
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl file zstd && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL -o /tmp/chisel.tgz https://github.com/canonical/chisel/releases/download/v1.5.1/chisel_v1.5.1_linux_amd64.tar.gz && \
