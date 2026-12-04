@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "keycloak",
-  "image": "readystack/keycloak:26.8.2-CE-ubuntu24.04-r7",
+  "image": "readystack/keycloak:26.8.2-CE-ubuntu24.04-r8",
   "build_method": "source-rebuild-java",
   "source": {
     "repo": "https://github.com/keycloak/keycloak",
@@ -56,8 +56,8 @@
       "extract_to": "/opt/keycloak"
     },
     "_java_recipe_note": "PROVEN offline-vendoring recipe (wf_6853482e, empirical on <redacted: internal host>, confidence high \u2014 The reactor c). render_l009_java_kit consumes build_tool/vendor_dirs/online_vendor_cmds/offline_build_cmds/offline_env/install. GOTCHAS: Use the builder image's system `mvn` (it IS Apache Maven 3.9.8, matching the repo's pinned version) \u2014 NOT `./mvnw`. The wrapper self-downloads apache-maven-3.9.8-bin.zip from repo.maven.apache.org at startup (per .mvn/wrapper/maven-wrapper.properties), which fails under --network=none. Alternatively vendor /root/.m2/wrapper. | -DskipProtoLock=true is MANDATORY. proto-schema-compatibility-maven-plugin is bound with <skip>${skipProtoLock}</skip> (default false) and needs full git history; on a --depth 1 shallow clone and offline it fails. (BUILDING.md explicitly warns it breaks in proxy/offline environments.) | TWO remote repos are used: Maven Central AND jboss-public-repository (https://repository.jboss.org/nexus/content/groups/public/) \u2014 observed live during the probe. A full online `install` caches both into /m2. Do not hand-roll a settings.xml that omits jboss; many wildfly/jboss/quarkus artifacts resolve only there. | `mvn dependency:go-offline` is NOT sufficient: it misses maven-assembly-plugin descriptor deps, the maven-build-cache-extension, some plugin transitives, and it never runs the frontend so the pnpm store stays empty. You MUST run a real `-pl quarkus/deployment,quarkus/dist -am install` online to fully warm /m2 + the pnpm store.",
-    "source_date_epoch": 1796201392,
-    "source_date_epoch_provenance": "the time release 26.8.2-CE-ubuntu24.04-r7 was cut (2026-12-02T08:49:52Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e514445f9dcd, dated 2026-11-05T15:27:24Z (source.commit_epoch).",
+    "source_date_epoch": 1796332955,
+    "source_date_epoch_provenance": "the time release 26.8.2-CE-ubuntu24.04-r8 was cut (2026-12-03T21:22:35Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit e514445f9dcd, dated 2026-11-05T15:27:24Z (source.commit_epoch).",
     "_build_packages_note": "libicu-dev (2026-09-20, chain 412): the keycloak-js module's `pnpm build` runs @kiota-community/kiota-gen, which executes a self-contained .NET binary to generate the admin-client TypeScript from openapi.json. .NET FailFasts at startup without ICU (\"Couldn't find a valid ICU package installed\") and core-dumps, failing the whole Maven reactor at keycloak-js-parent. maven:3.9.8-eclipse-temurin-21 carries no libicu. build_packages feeds BOTH the online jvendor stage AND the builddebvendor deb closure that the --network=none offline stage installs, so the replay gets it too. libicu-dev rather than a versioned libicuNN so this survives a builder base bump.",
     "source_prep": [
       "mkdir -p /pnpm-store /pnpm-cache && printf 'store-dir=/pnpm-store\\ncache-dir=/pnpm-cache\\n' > /root/.npmrc && cat /root/.npmrc",

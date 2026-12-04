@@ -31,16 +31,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796201392,
-    "tree_hash": "sha256:85b29d5a9d944fde7a81b2f8523a47da0e0d2f50976c6e6e9a6b8dddc5caa94c"
+    "source_date_epoch": 1796332955,
+    "tree_hash": "sha256:43c7b7464fbd3133dcf82b07a38353fb5331f4a318e3da4b82c042ddfb706439"
   },
   "probe": {
     "skip": "this image needs pg (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:50afb36228d0029f33d2be8957b572ca3693352186561c85dc589ab0c3135caa",
-    "image_manifest_digest": "sha256:21f111b4b7a52b5ac8415c7be84002400db19dc9d04627b772c785e9a376d687",
-    "name": "docker.io/readystack/keycloak:26.8.2-CE-ubuntu24.04-r7"
+    "config_digest": "sha256:d2635937f4df53b12c77990c11e6937bc26866d476516b31bb7400c61da4bf41",
+    "image_manifest_digest": "sha256:cfbec335f0e5c04b6a283f9dc98934605cf7e2fcc4319039d955b885084b4873",
+    "name": "docker.io/readystack/keycloak:26.8.2-CE-ubuntu24.04-r8"
   }
 }

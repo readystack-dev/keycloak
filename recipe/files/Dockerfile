@@ -16,7 +16,7 @@ COPY vendored/caches/pnpm-cache/ /pnpm-cache/
 ENV MAVEN_OPTS="-Xmx3g"
 ENV npm_config_store_dir="/pnpm-store"
 ENV npm_config_cache="/pnpm-cache"
-ENV MAVEN_ARGS="-Dproject.build.outputTimestamp=2026-12-02T08:49:52Z"
+ENV MAVEN_ARGS="-Dproject.build.outputTimestamp=2026-12-03T21:22:35Z"
 RUN cd /src && KC_BUILD_TIME="$(printf '%s\n' $MAVEN_ARGS | sed -n 's/^-Dproject\.build\.outputTimestamp=\([0-9]\{4\}-[0-9][0-9]-[0-9][0-9]\)T\([0-9][0-9]:[0-9][0-9]\):[0-9][0-9]Z$/\1 \2/p')" && test -n "$KC_BUILD_TIME" && echo "keycloak-version.properties build-time=$KC_BUILD_TIME" && npm_config_store_dir=/pnpm-store npm_config_cache=/pnpm-cache MAVEN_OPTS=-Xmx3g mvn "-Dtimestamp=$KC_BUILD_TIME" -o -B -pl quarkus/deployment,quarkus/dist -am -DskipTests -DskipProtoLock=true -Dmaven.build.cache.enabled=false -Dmaven.repo.local=/m2 clean install
 RUN tar -xzf quarkus/dist/target/keycloak-*.tar.gz -C /opt --strip-components=0 && mv /opt/keycloak-* /opt/keycloak && mkdir -p /opt/keycloak/data
 RUN mkdir -p /tmp/rs-canon && printf '%s\n' 'import java.io.*;' 'import java.nio.file.*;' '' '// Re-serializes the Quarkus lib/deployment/appmodel.dat with every String interned, so a value that occurs twice is' '// always written as one TC_STRING plus back-references. ObjectOutputStream otherwise shares a String only when the' '// in-memory model happened to hold the same instance, which varies from build to build.' 'public class AppModelCanon {' '    public static void main(String[] args) throws Exception {' '        Path in = Path.of(args[0]), out = Path.of(args.length > 1 ? args[1] : args[0]);' '        byte[] original = Files.readAllBytes(in);' '        Object model;' '        try (ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(original))) {' '            model = ois.readObject();' '            if (ois.read() != -1) throw new IllegalStateException("trailing data after the model in " + in);' '        }' '        ByteArrayOutputStream bytes = new ByteArrayOutputStream();' '        try (ObjectOutputStream oos = new ObjectOutputStream(bytes) {' '            { enableReplaceObject(true); }' '            @Override protected Object replaceObject(Object o) { return o instanceof String s ? s.intern() : o; }' '        }) {' '            oos.writeObject(model);' '        }' '        Files.write(out, bytes.toByteArray());' '        System.out.println("canonicalized " + in + " -> " + out + " (" + original.length + " -> " + bytes.size() + " bytes)");' '    }' '}' > /tmp/rs-canon/AppModelCanon.java && java -cp '/opt/keycloak/lib/lib/deployment/*:/opt/keycloak/lib/lib/boot/*:/opt/keycloak/lib/lib/main/*' /tmp/rs-canon/AppModelCanon.java /opt/keycloak/lib/lib/deployment/appmodel.dat && rm -rf /tmp/rs-canon
@@ -32,7 +32,7 @@ RUN set -eu; hit=""; for spec in com.google.guava:guava:33.7.2-jre:0; do \
 # the release's JRE (eclipse-temurin:21-jre-noble: /opt/java/openjdk) with the application tree, the commands that
 # need a JRE, and what the two load (this image has ldd, not readelf)
 FROM eclipse-temurin:21-jre-noble@sha256:4a673699672c04b06a19246c9e8e9ddfc2ef1bfc92a9a0848700703029a4f28b AS japp
-ARG SOURCE_DATE_EPOCH=1796201392
+ARG SOURCE_DATE_EPOCH=1796332955
 COPY --from=jbuild /opt/keycloak /opt/keycloak
 RUN PROPS_DATE="$(date -u -d "@${SOURCE_DATE_EPOCH:?}" +%Y-%m-%dT%H:%M:%SZ)" && JAVA_OPTS_APPEND="-Djava.properties.date=$PROPS_DATE" /opt/keycloak/bin/kc.sh build --db=postgres --health-enabled=true --metrics-enabled=true
 RUN set -eu; find /opt/java/openjdk /opt/keycloak -type f | LC_ALL=C sort | while read -r f; do \
@@ -49,11 +49,11 @@ FROM golang:1.27.3-bookworm@sha256:972b4110ba0f47539a975c31e52c64765e1ff19f2d744
 WORKDIR /probe
 COPY rs-probe.go main.go
 COPY rs-probe.mod go.mod
-ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796201392
+ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS="-buildvcs=false" GOPROXY=off SOURCE_DATE_EPOCH=1796332955
 RUN go build -trimpath -ldflags='-s -w' -o /rs-probe .
 # the chiselled rootfs (vendored/chisel, cut by Dockerfile.vendor), the service user, the binaries
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS rootfs
-ARG SOURCE_DATE_EPOCH=1796201392
+ARG SOURCE_DATE_EPOCH=1796332955
 ADD vendored/chisel/rootfs.tar /rootfs/
 RUN printf 'keycloak:x:999:999::/opt/keycloak:/bin/sh\n' >> /rootfs/etc/passwd && printf 'keycloak:x:999:\n' >> /rootfs/etc/group && \
     mkdir -p /rootfs/opt/keycloak /rootfs/opt/keycloak/data && chown -R 999:999 /rootfs/opt/keycloak /rootfs/opt/keycloak/data
@@ -73,14 +73,14 @@ RUN --mount=type=bind,source=vendored/chisel,target=/chisel set -eu; \
       { echo "/var/lib/dpkg/status does not list every package of vendored/chisel/packages.tsv" >&2; exit 1; }; \
     rm -rf /rootfs/var/log/dpkg.log /rootfs/var/log/alternatives.log /rootfs/var/log/apt /rootfs/var/cache/ldconfig/aux-cache /rootfs/var/cache/fontconfig
 FROM scratch
-ARG SOURCE_DATE_EPOCH=1796201392
+ARG SOURCE_DATE_EPOCH=1796332955
 COPY --from=rootfs /rootfs/ /
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin JAVA_HOME=/opt/java/openjdk LANG=C.UTF-8 KC_RUN_IN_CONTAINER=true KC_DB=postgres KC_HEALTH_ENABLED=true KC_METRICS_ENABLED=true KC_HTTP_ENABLED=true
 LABEL org.opencontainers.image.licenses="Apache-2.0"
 LABEL org.opencontainers.image.title="Keycloak"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/keycloak"
 LABEL org.opencontainers.image.url="https://readystack.dev/products/keycloak"
-LABEL org.opencontainers.image.version="26.8.2-CE-ubuntu24.04-r7"
+LABEL org.opencontainers.image.version="26.8.2-CE-ubuntu24.04-r8"
 LABEL org.opencontainers.image.description="Keycloak — open-source Identity and Access Management (OIDC / OAuth2 / SAML) server"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL org.opencontainers.image.revision="e514445f9dcdabc5bdcf67cab56c1e49655de067"
